@@ -24,27 +24,33 @@
       document.body.appendChild(s);
     });
   }
-  var box = fetch('vault.json').then(function (r) { return r.json(); });
+  function load() {
+    return fetch('vault.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+  }
+  var box = load();
+  box.catch(function () {});
   if (!C) { $('ge').textContent = 'This browser is too old to unlock this page.'; return; }
   db('readonly', function (s) { return s.get('key'); }).catch(function () {}).then(function (k) {
     if (!k) throw 0;
     return box.then(function (b) { return open_(k, b); });
   }).catch(function () { $('gate').hidden = false; });
+  $('gs').onclick = function () { var h = $('gw').type === 'password'; $('gw').type = h ? 'text' : 'password'; this.textContent = h ? 'Hide' : 'Show'; };
   $('gate').onsubmit = function (e) {
     e.preventDefault();
     var w = tidy($('gw').value), b = $('gb');
     if (!w) return;
     b.disabled = true; $('ge').textContent = 'Checking…';
     var key;
-    box.then(function (x) {
+    box = load();
+    box.catch(function () { throw 'net'; }).then(function (x) {
       return C.importKey('raw', new TextEncoder().encode(w), 'PBKDF2', false, ['deriveKey']).then(function (m) {
         return C.deriveKey({ name: 'PBKDF2', salt: bytes(x.salt), iterations: x.n, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       }).then(function (k) { key = k; return open_(k, x); });
     }).then(function () {
       return db('readwrite', function (s) { return s.put(key, 'key'); }).catch(function () {});
-    }).catch(function () {
+    }).catch(function (z) {
       if (!$('gb')) return;
-      b.disabled = false; $('gw').value = ''; $('ge').textContent = 'That’s not it.';
+      b.disabled = false; $('ge').textContent = z === 'net' ? 'Couldn’t load. Check your signal and try again.' : 'That’s not it. Tap Show to check what you typed.';
     });
   };
 })();
