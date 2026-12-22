@@ -1,136 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Through the looking glass</title>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>Private</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0614">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Looking Glass">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Glass">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>
-@font-face{font-family:"IM Fell Double Pica";src:url(fell.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--night:#0b0614;--deep:#170b2b;--plum:#2a1547;--violet:#7a3df0;--lilac:#cdb5ff;--ink:#f3ecff;--dim:#a999c8;--moon:#ffe9f4;--fell:"IM Fell Double Pica",Georgia,serif}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--night);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
-button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-
-<style>
-#home{position:relative;min-height:100%;overflow:hidden;background:linear-gradient(#0b0614,#1b0d33 48%,#33195a 82%,#1a0c30);padding:calc(22px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom))}
-#sky{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
-#sky .a{animation:d 70s ease-in-out infinite alternate}#sky .b{animation:d 48s ease-in-out infinite alternate-reverse}
-@keyframes d{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
-#moon{position:absolute;top:calc(24px + env(safe-area-inset-top));right:max(22px,calc(50% - 270px));width:36px;height:36px;border-radius:50%;box-shadow:inset -10px -5px 0 #ffe9f4;transform:rotate(-12deg)}
-#load{position:relative;z-index:1;text-align:center;padding:64px 10px 40px}#load h2{font:400 28px/1.1 var(--fell);margin:0 0 10px}#load p{color:var(--lilac);margin:0 0 22px}#load label{display:inline-grid;place-items:center;min-height:52px;padding:0 28px;border-radius:26px;background:var(--lilac);color:#1b0b35;font-weight:700;cursor:pointer}#load input{position:absolute;opacity:0;width:1px;height:1px}#load label:focus-within{outline:2px solid var(--moon);outline-offset:3px}#load #pw{position:static;opacity:1;display:block;width:100%;max-width:240px;height:50px;margin:0 auto 14px;border-radius:25px;border:1px solid #8a68bd;background:#0b0614b0;text-align:center;font-size:18px}#le{margin:14px 0 0!important;min-height:24px}#lm{min-height:24px;margin-top:16px!important}
-.in{position:relative;max-width:460px;margin:auto}
-h1{font:400 clamp(32px,9vw,44px)/1.05 var(--fell);margin:0;text-align:center;text-wrap:balance}
-.sub{text-align:center;color:var(--lilac);margin:8px 0 18px;font-size:15px}
-#mirror{position:relative;border-radius:50% 50% 34px 34px/30% 30% 34px 34px;padding:10px;background:linear-gradient(150deg,#f1e4ff,#8d64c9 22%,#3b1f66 45%,#b994ee 68%,#4a2780 88%,#d9c2ff);box-shadow:0 26px 60px #05020bcc}
-#glass{border-radius:50% 50% 26px 26px/29.5% 29.5% 26px 26px;background:radial-gradient(120% 70% at 50% 0,#58338f,#26114a 45%,#0d0619);padding:44px 12px 16px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 3px #0b0614,inset 0 0 0 4px #a07ad6}
-#glass::after{content:"";position:absolute;top:-20%;right:55%;bottom:45%;left:-20%;background:linear-gradient(115deg,#ffffff1c,#ffffff05 60%,transparent 61%);transform:rotate(12deg);pointer-events:none}
-.mh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;margin:30px 6px 6px;text-align:center}
-.mh h2{font:400 30px/1.05 var(--fell);margin:0}.mh p{margin:2px 0 0;color:var(--lilac);font-size:14px}
-.ar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}.ar:disabled{opacity:.25}
-svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wk,#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.wk{color:var(--dim);font-size:13px;margin:4px 0}
-#grid{min-height:284px;align-content:start}
-#grid button,#grid span{height:44px;display:grid;place-items:center;border-radius:50%;width:min(44px,100%);margin:auto;font-size:16px}
-#grid span{color:#7d6b9f}
-#grid button{background:var(--c);color:var(--t);font-weight:600;transition:transform .15s}#grid button:hover{transform:scale(1.1)}
-#grid .was{box-shadow:0 0 0 2px var(--moon)}
-#key{color:var(--dim);font-size:13px;text-align:center;margin:8px 0 0}
-#years{margin:22px 0 0;display:grid;gap:4px}
-.y{display:grid;grid-template-columns:44px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
-.y b{font:400 18px var(--fell)}.y button,.y i{height:44px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-style:normal}
-.y i{color:#6e5b90}.y button{background:var(--c);color:var(--t)}.y [aria-current]{box-shadow:0 0 0 2px var(--moon)}
-.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 10px}
-.act button,#phone button{min-height:48px;border-radius:24px;background:#ffffff14;font-weight:600;padding:8px 12px}
-#q{width:100%;height:48px;border-radius:24px;border:1px solid #8a68bd;background:#0b0614b0;padding:0 18px;font-size:16px}#q::placeholder{color:var(--dim)}
-#found{list-style:none;margin:10px 0 0;padding:0}#found button{width:100%;text-align:left;padding:11px 14px;border-radius:14px;background:#0b0614c0;margin-top:6px;overflow-wrap:anywhere}#found small{display:block;color:var(--lilac);font-size:13px}
-#qs{color:var(--lilac);font-size:14px;margin:8px 4px 0}#qs:empty{display:none}
-#phone{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#phone [aria-pressed=true]{background:var(--lilac);color:#1b0b35}
-.lab{margin:20px 0 0;color:var(--lilac);font-size:14px;text-align:center}
-</style>
-<main id="home">
-<svg id="sky" viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="c1" x2="0" y2="1"><stop stop-color="#6d45a8"/><stop offset="1" stop-color="#2d1650"/></linearGradient><linearGradient id="c2" x2="0" y2="1"><stop stop-color="#432470"/><stop offset="1" stop-color="#160a2a"/></linearGradient>
-<path id="cl" d="M0 60C-16 60-20 38-2 34 0 14 26 8 38 22 48-4 90-6 98 20 116 8 140 18 138 36 158 38 158 60 140 60Z"/></defs>
-<g id="stars" fill="#f3ecff"></g>
-<g class="b" fill="url(#c2)"><use href="#cl" transform="translate(-40 150)scale(1.5)"/><use href="#cl" transform="translate(270 220)scale(1.3)"/><use href="#cl" transform="translate(-60 470)scale(1.6)"/><use href="#cl" transform="translate(250 560)scale(1.7)"/></g>
-<g class="a" fill="url(#c1)"><use href="#cl" transform="translate(-90 640)scale(2)"/><use href="#cl" transform="translate(210 700)scale(2)"/><use href="#cl" transform="translate(30 780)scale(2.4)"/><use href="#cl" transform="translate(-70 100)scale(.8)"/><use href="#cl" transform="translate(320 120)scale(.9)"/></g>
-</svg>
-<div id="moon" aria-hidden="true"></div>
-<div class="in">
-<h1>Through the looking glass</h1>
-<p class="sub">Touch a day and step back into it.</p>
-<div id="mirror"><div id="glass">
-<div id="load"><form id="lock" hidden><h2 id="lh"></h2><p id="lp"></p><input id="pw" type="password" aria-label="Passcode" autocomplete="off"><button class="big">Open</button><p id="le" role="status"></p><button type="button" class="gh" id="lf" hidden>Forgot it? Start again</button></form><div id="pick"><h2>The glass is waiting</h2><p>Choose the chats file once. It stays on this device and is never uploaded.</p><label>Open our chats<input type="file" id="file"></label><p id="lm" role="status"></p></div></div>
-<div id="calbox" hidden>
-<div class="mh"><button class="ar" id="pm" aria-label="Previous month"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><div aria-live="polite"><h2 id="mn"></h2><p id="mc"></p></div><button class="ar" id="nm" aria-label="Next month"><svg class="i"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div class="wk" aria-hidden="true"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
-<div id="grid"></div><p id="key">The brighter the day, the more you talked.</p>
-</div></div></div>
-<div id="rest" hidden>
-<div id="years"></div>
-<div class="act"><button id="rnd">Take me anywhere</button><button id="otd"></button></div>
-<input id="q" type="search" placeholder="Find a word you said" aria-label="Find a word you said" autocomplete="off" enterkeyhint="search">
-<p id="qs" role="status"></p><ul id="found"></ul>
-<p class="lab">Whose phone are you holding?</p>
-<div id="phone"><button data-p="1">His</button><button data-p="0">Hers</button></div>
-<p class="lab"><button class="gh" id="fg">Remove the chats from this device</button></p>
-</div></div></main>
-
-<style>
-#dm{position:fixed;top:0;right:0;bottom:0;left:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:#0b0614;-webkit-clip-path:circle(150% at var(--x,50%) var(--y,50%));clip-path:circle(150% at var(--x,50%) var(--y,50%));transition:clip-path .75s cubic-bezier(.6,0,.2,1),-webkit-clip-path .75s cubic-bezier(.6,0,.2,1);z-index:5}
-#dm.shut{-webkit-clip-path:circle(0 at var(--x,50%) var(--y,50%));clip-path:circle(0 at var(--x,50%) var(--y,50%))}
-#dm>*{width:100%;max-width:680px;margin-left:auto;margin-right:auto}
-#bg{position:absolute;top:0;right:0;bottom:0;left:0;max-width:none!important;height:100%;z-index:-1}
-header{display:grid;grid-template-columns:44px 40px minmax(0,1fr) 44px 44px;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 6px 8px;border-bottom:1px solid #ffffff1c}
-header button{width:44px;height:44px;display:grid;place-items:center}header button:disabled{opacity:.25}
-.av{border-radius:50%;display:grid;place-items:center;font-family:var(--fell);color:#fff;background:linear-gradient(140deg,#b98bff,#5a24b8)}.av.p1{background:linear-gradient(140deg,#6f7bff,#26135e)}
-header .av{width:40px;height:40px;font-size:21px}header strong{display:block;line-height:1.2}header small{color:var(--dim);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#th{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 8px;position:relative}
-#who{text-align:center;padding:28px 0 20px}#who .av{width:92px;height:92px;font-size:46px;margin:0 auto 10px}#who h2{margin:0;font-size:21px}#who p{margin:2px 0 14px;color:var(--dim)}
-.big{min-height:48px;padding:0 26px;border-radius:24px;background:var(--lilac);color:#1b0b35;font-weight:700}
-.gh{min-height:48px;padding:0 16px;color:var(--lilac);font-weight:600}
-.t,.s{text-align:center;color:var(--dim);font-size:13px;margin:18px 0 10px}.s{margin:10px 24px}
-.r{display:flex;align-items:flex-end;margin-top:2px;position:relative}.r>.av,.r>.no{margin-right:8px}.r.g{margin-top:10px}.r.me{justify-content:flex-end}
-.r .av{width:28px;height:28px;font-size:15px;flex:none}.r .no{width:28px;flex:none}
-.b{max-width:74%;padding:8px 13px;border-radius:20px;overflow-wrap:anywhere;white-space:pre-wrap;position:relative}
-.you .b{background:#2b1d45;border-bottom-left-radius:5px;border-top-left-radius:5px}.me .b{background:linear-gradient(160deg,#8a4bf5,#6a2fdc);color:#fff;border-bottom-right-radius:5px;border-top-right-radius:5px}
-.you.g .b{border-top-left-radius:20px}.you.e .b{border-bottom-left-radius:20px}.me.g .b{border-top-right-radius:20px}.me.e .b{border-bottom-right-radius:20px}
-.r.rx{margin-bottom:17px}.re{position:absolute;bottom:-15px;right:10px;background:#2b1d45;border:2px solid #0b0614;border-radius:14px;padding:0 6px;font-size:14px;line-height:21px;white-space:nowrap}.you .re{left:10px;right:auto}
-.b.em{background:none!important;font-size:44px;line-height:1.15;padding:2px 4px}
-.b.gone{background:none!important;border:1px solid #ffffff30;color:var(--dim);font-style:italic}
-.b.md{display:flex;align-items:center}.b.md>*+*:not(.re){margin-left:10px}.wv i+i{margin-left:2px}.wv{display:flex;align-items:center}.wv i{width:3px;border-radius:2px;background:currentColor;opacity:.8}
-.b.card{padding:0;width:230px;overflow:visible;background:#231539!important;color:var(--ink);white-space:normal}
-.card .pic{height:150px;border-radius:19px 19px 0 0;display:grid;place-items:center;background:linear-gradient(160deg,#54308c,#1c0d36)}.card .tx{padding:9px 13px 12px;font-size:14px;color:var(--dim)}.card b{display:block;color:var(--ink)}.card a{color:var(--lilac);display:inline-block;padding:6px 0 0}
-.new{animation:pop .22s ease-out}.new .re{animation:pop .3s .45s backwards}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
-.seen{text-align:right;color:var(--dim);font-size:13px;margin:3px 6px}
-#dots{margin-top:10px}#dots .b i+i{margin-left:4px}#dots .b{display:flex;padding:14px;border-radius:20px}#dots .b i{width:7px;height:7px;border-radius:50%;background:var(--lilac);animation:dt 1s infinite}#dots i:nth-child(2){animation-delay:.15s!important}#dots i:nth-child(3){animation-delay:.3s!important}@keyframes dt{0%,60%,100%{opacity:.35}30%{opacity:1;transform:translateY(-3px)}}
-#end{text-align:center;padding:26px 0 18px}#end p{font:400 22px/1.2 var(--fell);margin:0 0 14px}
-#comp{display:flex;align-items:flex-end;padding:6px 10px}
-#box{flex:1;display:flex;align-items:flex-end;border-radius:24px;background:#24163b;padding:6px 14px 6px 6px;min-height:46px}
-#box .cam{width:34px;height:34px;border-radius:50%;background:var(--violet);display:grid;place-items:center;flex:none}#box .cam .i{width:19px;height:19px}
-#txt{margin:0 10px;flex:1;align-self:center;max-height:92px;overflow:hidden;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:flex-end}#txt.ph{color:var(--dim)}
-#box>.i{flex:none;margin:5px 0}#send{color:var(--lilac);font-weight:700;align-self:center}
-#pl{display:grid;grid-template-columns:52px minmax(0,1fr) 48px 44px 44px;align-items:center;gap:4px;padding:4px 10px max(8px,env(safe-area-inset-bottom));border-top:1px solid #ffffff1c}
-#pl button{height:48px;display:grid;place-items:center;font-weight:700}#go{width:48px;border-radius:50%;background:var(--lilac);color:#1b0b35}#go .i{fill:currentColor}
-#sk{width:100%;height:44px;accent-color:#b48cff;margin:0}
-#dn{position:absolute;left:50%;-webkit-transform:translateX(-50%);transform:translateX(-50%);bottom:calc(128px + env(safe-area-inset-bottom));width:auto!important;padding:0 18px;height:44px;border-radius:22px;background:#46297a;font-weight:600;z-index:2}
-</style>
-<section id="dm" class="shut" aria-label="Chat" hidden>
-<svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="800" fill="#0d0718"/><g fill="#170c29"><use href="#cl" transform="translate(-50 330)scale(1.9)"/><use href="#cl" transform="translate(240 200)scale(1.4)"/></g><g fill="#1d1033"><use href="#cl" transform="translate(-80 640)scale(2.4)"/><use href="#cl" transform="translate(180 590)scale(2.2)"/></g></svg>
-<header><button id="bk" aria-label="Back to the calendar"><svg class="i"><path d="M15 5l-7 7 7 7"/></svg></button><div class="av" id="ha"></div><div><strong id="hn"></strong><small id="hs"></small></div><button id="pd" aria-label="Previous day"><svg class="i"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button id="nd" aria-label="Next day"><svg class="i"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></header>
-<div id="th" tabindex="0"></div>
-<div id="comp" aria-hidden="true"><div id="box"><span class="cam"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span><div id="txt" class="ph"><span>Message…</span></div><svg class="i" id="mic"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span id="send" hidden>Send</span></div></div>
-<div id="pl"><button id="go" aria-label="Play"></button><input id="sk" type="range" min="0" value="0" aria-label="Move through the day"><button id="sp" aria-label="Speed">1×</button><button id="sn" aria-label="Sound"></button><button id="al" aria-label="Show the whole day"><svg class="i"><path d="M5 5l8 7-8 7zM18 5v14"/></svg></button></div>
-<button id="dn" hidden>Latest</button>
-</section>
-
-<script src="app.js"></script>
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
-</body></html>
+html,body{height:100%;margin:0;background:#0b0614;color:#f3ecff;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:dark}
+#gate{max-width:300px;margin:0 auto;padding:26vh 20px 0;text-align:center}#gate[hidden]{display:none}#gate h1{font-size:24px;margin:0 0 18px}
+#gate input{box-sizing:border-box;width:100%;height:52px;border-radius:26px;border:1px solid #8a68bd;background:#1a0f2c;color:inherit;font-size:17px;text-align:center;padding:0 16px}
+#gate button{margin-top:14px;height:52px;padding:0 34px;border:0;border-radius:26px;background:#cdb5ff;color:#1b0b35;font-size:17px;font-weight:700}#gate p{color:#cdb5ff;min-height:24px}
+</style></head><body><form id="gate" hidden><h1>Private</h1><input id="gw" type="password" aria-label="Passcode" placeholder="Passcode" autocomplete="off" autocapitalize="none" autocorrect="off"><button id="gb">Unlock</button><p id="ge" role="status"></p></form>
+<script src="gate.js"></script><script src="reg.js"></script></body></html>

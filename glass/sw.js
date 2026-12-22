@@ -1,4 +1,4 @@
-const V='glass-1',F=['./','index.html','app.js','fell.woff2','manifest.webmanifest','icon-180.png','icon-192.png'];
+const V='glass-2',F=['./','index.html','gate.js','reg.js','vault.json','fell.woff2','manifest.webmanifest','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('glass-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
