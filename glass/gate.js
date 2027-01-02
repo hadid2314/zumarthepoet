@@ -16,7 +16,11 @@
   function tidy(w) { return w.toLowerCase().trim().replace(/[\s\-\u2010-\u2015]+/g, '-'); }
   function open_(key, box) {
     return C.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data)).then(function (b) {
-      var x = JSON.parse(new TextDecoder().decode(b));
+      var x = JSON.parse(new TextDecoder().decode(b)), f = $('gate');
+      if (f.hidden || matchMedia('(prefers-reduced-motion:reduce)').matches) return x;
+      f.className = 'open';
+      return new Promise(function (ok) { setTimeout(function () { ok(x); }, 1700); });
+    }).then(function (x) {
       document.title = x.title;
       document.body.innerHTML = x.body;
       var s = document.createElement('script');
@@ -39,7 +43,7 @@
     e.preventDefault();
     var w = tidy($('gw').value), b = $('gb');
     if (!w) return;
-    b.disabled = true; $('ge').textContent = 'Checking…';
+    b.disabled = true; this.className = ''; $('ge').textContent = 'Checking…';
     var key;
     box = load();
     box.catch(function () { throw 'net'; }).then(function (x) {
@@ -50,7 +54,7 @@
       return db('readwrite', function (s) { return s.put(key, 'key'); }).catch(function () {});
     }).catch(function (z) {
       if (!$('gb')) return;
-      b.disabled = false; $('ge').textContent = z === 'net' ? 'Couldn’t load. Check your signal and try again.' : 'That’s not it. Tap Show to check what you typed.';
+      b.disabled = false; $('gate').className = 'no'; $('ge').textContent = z === 'net' ? 'Couldn’t load. Check your signal and try again.' : 'That’s not it. Tap Show to check what you typed.';
     });
   };
 })();
